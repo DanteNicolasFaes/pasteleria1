@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sugarcake - Pastelería en Hurlingham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Space+Mono:wght@400;700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FFF6E7;
+    --tinta:#1A120B;
+    --frutilla:#FF4D6D;
+    --limon:#FFC93C;
+    --pistacho:#9FE870;
+    --naranja:#FF7A30;
+    --blanco:#FFFDF9;
+    --border: 3px solid var(--tinta);
+    --shadow-off: 7px 7px 0 var(--tinta);
+    --shadow-off-lg: 10px 10px 0 var(--tinta);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:'Karla',sans-serif;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle, rgba(26,18,11,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    line-height:0.96;
+  }
+  .display-alt{font-family:'Archivo Black',sans-serif; text-transform:uppercase;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+ 
+  ::selection{background:var(--frutilla); color:var(--blanco);}
+ 
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+ 
+  .ticker{
+    background:var(--tinta); color:var(--crema);
+    border-top:var(--border); border-bottom:var(--border);
+    overflow:hidden; white-space:nowrap;
+    padding:12px 0;
+  }
+  .ticker-track{
+    display:inline-flex; gap:0;
+    animation:scroll-left 26s linear infinite;
+  }
+  .ticker-track span{
+    font-family:'Archivo Black',sans-serif; text-transform:uppercase;
+    font-size:0.95rem; padding:0 22px; display:inline-flex; align-items:center; gap:22px;
+  }
+  .ticker-track span::after{content:'?'; color:var(--limon);}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+ 
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--crema);
+    border-bottom:var(--border);
+  }
+  nav{
+    max-width:1220px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .logo{
+    font-family:'Fraunces',serif; font-weight:900; font-size:1.7rem;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:12px; height:12px; background:var(--frutilla); border:2px solid var(--tinta);
+    border-radius:50%; display:inline-block; animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.4);}
+  }
+  .nav-links{display:flex; gap:8px; font-size:0.9rem; font-weight:700;}
+  .nav-links a{
+    padding:8px 14px; border:2px solid transparent; border-radius:100px;
+    text-transform:uppercase; font-size:0.8rem; letter-spacing:0.02em;
+    transition:border-color .18s ease, background .18s ease;
+  }
+  .nav-links a:hover{border-color:var(--tinta); background:var(--limon);}
+ 
+  .btn{
+    background:var(--frutilla); color:var(--blanco);
+    padding:12px 24px; border:var(--border); border-radius:100px;
+    font-weight:800; font-size:0.88rem; text-transform:uppercase; letter-spacing:0.02em;
+    cursor:pointer; display:inline-block;
+    box-shadow:var(--shadow-off);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translate(3px,3px); box-shadow:3px 3px 0 var(--tinta);}
+  .btn:active{transform:translate(7px,7px); box-shadow:0 0 0 var(--tinta);}
+  .btn-alt{background:var(--limon); color:var(--tinta);}
+  .btn-alt2{background:var(--pistacho); color:var(--tinta);}
+ 
+  .hero{
+    max-width:1220px; margin:0 auto;
+    padding:70px 28px 50px;
+    display:grid; grid-template-columns:1.15fr 0.85fr;
+    gap:44px; align-items:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--limon); border:2px solid var(--tinta); border-radius:100px;
+    padding:6px 16px; font-family:'Space Mono',monospace; font-weight:700;
+    font-size:0.78rem; text-transform:uppercase; margin-bottom:22px;
+    transform:rotate(-2deg);
+  }
+  .hero h1{
+    font-size:clamp(2.8rem, 6vw, 5.2rem);
+    margin-bottom:24px;
+  }
+  .hero h1 .hl{
+    background:var(--frutilla); color:var(--blanco);
+    padding:0 12px; display:inline-block;
+    transform:rotate(-1.5deg);
+    box-shadow:6px 6px 0 var(--tinta);
+    margin:6px 0;
+  }
+  .hero p{
+    font-size:1.14rem; line-height:1.55; max-width:46ch; margin-bottom:32px; font-weight:500;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+ 
+  .float{animation:float 4.5s ease-in-out infinite;}
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(var(--r,0deg));}
+    50%{transform:translateY(-12px) rotate(var(--r,0deg));}
+  }
+  .spin-slow{animation:spin 14s linear infinite;}
+  @keyframes spin{ to{transform:rotate(360deg);} }
+ 
+  .vitrina{
+    position:relative;
+    background:var(--blanco);
+    border:var(--border); border-radius:26px;
+    padding:34px 30px;
+    box-shadow:var(--shadow-off-lg);
+    transform:rotate(1.5deg);
+  }
+  .vitrina-badge{
+    position:absolute; top:-22px; right:-18px;
+    background:var(--pistacho); border:3px solid var(--tinta); border-radius:50%;
+    width:88px; height:88px; display:flex; align-items:center; justify-content:center;
+    text-align:center; font-family:'Archivo Black',sans-serif; font-size:0.72rem;
+    text-transform:uppercase; line-height:1.05; padding:6px;
+    --r:-8deg;
+  }
+  .vitrina-label{
+    font-family:'Space Mono',monospace; text-transform:uppercase; font-size:0.76rem;
+    font-weight:700; margin-bottom:14px; letter-spacing:0.06em;
+  }
+  .torta-hoy{display:flex; align-items:center; gap:18px;}
+  .torta-svg{width:110px; height:110px; flex-shrink:0;}
+  .torta-info h3{font-size:1.4rem; margin-bottom:6px;}
+  .torta-info p{font-size:0.92rem; line-height:1.5; font-weight:500;}
+  .torta-precio{
+    margin-top:14px; font-family:'Archivo Black',sans-serif; font-size:1.15rem; color:var(--frutilla);
+  }
+  .divider-line{height:3px; background:repeating-linear-gradient(90deg, var(--tinta) 0 8px, transparent 8px 16px); margin:22px 0;}
+  .mini-row{display:flex; justify-content:space-between; align-items:center; padding:7px 0; font-size:0.94rem; font-weight:700;}
+  .mini-row span:last-child{font-family:'Space Mono',monospace; color:var(--frutilla);}
+ 
+  section{padding:90px 28px; position:relative;}
+  .wrap{max-width:1220px; margin:0 auto;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:48px; gap:24px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(2.2rem,4vw,3.4rem);}
+  .section-head p{max-width:36ch; font-size:1rem; line-height:1.5; font-weight:500;}
+  .tag{
+    display:inline-block; font-family:'Space Mono',monospace; font-weight:700;
+    text-transform:uppercase; font-size:0.78rem; background:var(--tinta); color:var(--crema);
+    padding:5px 12px; border-radius:100px; margin-bottom:14px;
+  }
+ 
+  .menu-section{background:var(--tinta); color:var(--crema);}
+  .menu-section .section-head p{color:#e5d5c2;}
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .menu-item{
+    background:var(--crema); color:var(--tinta);
+    border:var(--border); border-radius:18px; padding:28px 24px;
+    box-shadow:var(--shadow-off);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .menu-item:hover{
+    transform:translate(-4px,-4px) rotate(-1deg);
+    box-shadow:11px 11px 0 var(--frutilla);
+  }
+  .menu-item:nth-child(3n+2){background:var(--limon);}
+  .menu-item:nth-child(3n+3){background:var(--pistacho);}
+  .menu-icon{width:50px;height:50px; margin-bottom:16px;}
+  .menu-item h3{font-size:1.22rem; margin-bottom:8px;}
+  .menu-item p{font-size:0.9rem; line-height:1.5; font-weight:500; margin-bottom:16px;}
+  .menu-price{
+    font-family:'Archivo Black',sans-serif; font-size:0.92rem;
+    border-top:2px dashed var(--tinta); padding-top:12px;
+  }
+ 
+  .historia{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  .historia-visual{
+    background:var(--naranja);
+    border:var(--border); border-radius:26px; aspect-ratio:4/5;
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+    box-shadow:var(--shadow-off-lg);
+  }
+  .historia-visual svg{width:58%; height:58%;}
+  .historia-visual .stamp{
+    position:absolute; bottom:20px; left:20px;
+    background:var(--crema); border:3px solid var(--tinta); border-radius:100px;
+    padding:7px 16px; font-family:'Space Mono',monospace; font-size:0.75rem; font-weight:700;
+    transform:rotate(-4deg);
+  }
+  .historia-text h2{font-size:clamp(2rem,3.4vw,2.8rem); margin-bottom:20px;}
+  .historia-text p{font-size:1.03rem; line-height:1.65; font-weight:500; margin-bottom:16px;}
+  .stats{display:flex; gap:20px; margin-top:30px; flex-wrap:wrap;}
+  .stat{
+    border:var(--border); border-radius:14px; padding:16px 20px; background:var(--blanco);
+    box-shadow:5px 5px 0 var(--tinta);
+  }
+  .stat h4{font-family:'Archivo Black',sans-serif; font-size:2rem; color:var(--frutilla);}
+  .stat span{font-size:0.76rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700;}
+ 
+  .encargo{
+    background:var(--frutilla); color:var(--blanco);
+    border:var(--border); border-radius:28px; margin:0 auto;
+    padding:60px 46px;
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:40px; align-items:center;
+    box-shadow:var(--shadow-off-lg);
+  }
+  .encargo h2{color:var(--blanco); font-size:clamp(2rem,3.4vw,2.8rem); margin-bottom:16px;}
+  .encargo p{font-size:1.02rem; line-height:1.6; max-width:46ch; margin-bottom:24px; font-weight:500;}
+  .encargo-list{list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:26px;}
+  .encargo-list li{display:flex; align-items:center; gap:12px; font-size:0.96rem; font-weight:700;}
+  .encargo-list li::before{content:'?'; color:var(--limon); font-size:1.1rem;}
+  .encargo-panel{
+    background:var(--tinta); color:var(--crema);
+    border:3px solid var(--tinta); border-radius:16px; padding:26px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .encargo-panel .row{display:flex; justify-content:space-between; font-size:0.94rem; font-weight:700;}
+  .encargo-panel .row span:last-child{font-family:'Space Mono',monospace; color:var(--limon);}
+ 
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .testi-card{
+    background:var(--blanco); border:var(--border); border-radius:18px; padding:28px 24px;
+    box-shadow:var(--shadow-off);
+    transition:transform .2s ease;
+  }
+  .testi-card:hover{transform:rotate(-1deg) translateY(-4px);}
+  .testi-stars{color:var(--limon); -webkit-text-stroke:1px var(--tinta); font-size:1.1rem; margin-bottom:12px; letter-spacing:2px;}
+  .testi-card p{font-size:0.96rem; line-height:1.55; margin-bottom:16px; font-weight:500;}
+  .testi-name{font-weight:800; font-size:0.9rem;}
+  .testi-role{font-size:0.8rem; font-family:'Space Mono',monospace;}
+ 
+  .ubicacion{
+    background:var(--limon);
+    border:var(--border); border-radius:28px; overflow:hidden;
+    display:grid; grid-template-columns:1fr 1fr;
+    box-shadow:var(--shadow-off-lg);
+  }
+  .ub-info{padding:54px 48px;}
+  .ub-info h2{font-size:clamp(2rem,3.4vw,2.6rem); margin-bottom:22px;}
+  .ub-row{display:flex; gap:16px; margin-bottom:20px; align-items:flex-start;}
+  .ub-icon{
+    width:40px; height:40px; border-radius:50%; background:var(--blanco); border:2.5px solid var(--tinta);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.1rem;
+  }
+  .ub-row h4{font-size:0.98rem; margin-bottom:3px; font-weight:800;}
+  .ub-row p{font-size:0.92rem; line-height:1.5; font-weight:500;}
+  .ub-map{
+    position:relative; min-height:340px;
+    background:
+      repeating-linear-gradient(0deg, rgba(26,18,11,0.12) 0 2px, transparent 2px 46px),
+      repeating-linear-gradient(90deg, rgba(26,18,11,0.12) 0 2px, transparent 2px 46px),
+      var(--pistacho);
+    border-left:var(--border);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pin{display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .pin-dot{
+    width:26px; height:26px; background:var(--frutilla); border:3px solid var(--tinta);
+    border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+    animation:bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:rotate(-45deg) translateY(0);}
+    50%{transform:rotate(-45deg) translateY(-10px);}
+  }
+  .pin-label{
+    background:var(--tinta); color:var(--crema); font-size:0.8rem; font-weight:800;
+    padding:7px 16px; border-radius:100px; font-family:'Space Mono',monospace;
+  }
+ 
+  footer{
+    background:var(--tinta); color:var(--crema);
+    padding:56px 28px 26px; border-top:var(--border);
+  }
+  .footer-wrap{
+    max-width:1220px; margin:0 auto;
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:50px;
+    padding-bottom:34px; border-bottom:2px solid rgba(255,246,231,0.18);
+  }
+  .footer-logo{font-family:'Fraunces',serif; font-size:1.7rem; font-weight:900; margin-bottom:14px;}
+  .footer-wrap p{font-size:0.92rem; color:#d8c6b0; line-height:1.6; max-width:34ch; font-weight:500;}
+  .footer-col h5{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--limon); margin-bottom:16px; font-weight:800;}
+  .footer-col a{display:block; font-size:0.94rem; margin-bottom:11px; font-weight:600;}
+  .footer-col a:hover{color:var(--frutilla);}
+  .footer-bottom{
+    max-width:1220px; margin:22px auto 0; display:flex; justify-content:space-between;
+    font-size:0.8rem; color:#a89680; flex-wrap:wrap; gap:10px; font-family:'Space Mono',monospace;
+  }
+ 
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:44px;}
+    .vitrina{transform:none;}
+    .menu-grid{grid-template-columns:1fr;}
+    .historia{grid-template-columns:1fr;}
+    .historia-visual{aspect-ratio:16/9;}
+    .encargo{grid-template-columns:1fr; padding:40px 26px;}
+    .testi-grid{grid-template-columns:1fr;}
+    .ubicacion{grid-template-columns:1fr;}
+    .ub-map{border-left:none; border-top:var(--border); min-height:220px;}
+    .footer-wrap{grid-template-columns:1fr; gap:32px;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>sugarcake</div>
+    <div class="nav-links">
+      <a href="#menu">Vitrina</a>
+      <a href="#historia">Historia</a>
+      <a href="#encargo">Por encargo</a>
+      <a href="#ubicacion">Cómo llegar</a>
+    </div>
+    <a href="#pedido" class="btn">Encargá tu torta</a>
+  </nav>
+</header>
+ 
+<div class="ticker">
+  <div class="ticker-track">
+    <span>TORTAS RECIÉN TERMINADAS</span>
+    <span>TORTAS POR ENCARGO</span>
+    <span>HURLINGHAM - ENTREGA A DOMICILIO</span>
+    <span>MESAS DULCES ARTESANALES</span>
+    <span>ABIERTO A PEDIDOS</span>
+    <span>TORTAS RECIÉN TERMINADAS</span>
+    <span>TORTAS POR ENCARGO</span>
+    <span>HURLINGHAM - ENTREGA A DOMICILIO</span>
+    <span>MESAS DULCES ARTESANALES</span>
+    <span>ABIERTO A PEDIDOS</span>
+  </div>
+</div>
+ 
+<section class="hero">
+  <div class="hero-copy reveal">
+    <div class="eyebrow">✦ Pastelería de barrio - Hurlingham</div>
+    <h1>Todo lo rico<br>sale del<br><span class="hl">horno.</span></h1>
+    <p>Tortas personalizadas, pastelería artesanal y mesas dulces para cumpleaños, casamientos y eventos. Trabajamos por encargo en Hurlingham y alrededores.</p>
+    <div class="hero-ctas">
+      <a href="#pedido" class="btn">Encargá tu torta</a>
+      <a href="#menu" class="btn btn-alt">Ver la vitrina</a>
+    </div>
+  </div>
+ 
+  <div class="vitrina reveal float" style="--r:1.5deg;">
+    <div class="vitrina-badge spin-slow">HECHO<br>HOY</div>
+    <div class="vitrina-label">★ Torta del mes</div>
+    <div class="torta-hoy">
+      <svg class="torta-svg" viewBox="0 0 120 120" fill="none">
+        <ellipse cx="60" cy="102" rx="46" ry="7" fill="#1A120B" opacity="0.12"/>
+        <rect x="18" y="56" width="84" height="32" rx="6" fill="#FF4D6D" stroke="#1A120B" stroke-width="3"/>
+        <rect x="22" y="38" width="76" height="24" rx="6" fill="#FFC93C" stroke="#1A120B" stroke-width="3"/>
+        <rect x="26" y="22" width="68" height="20" rx="6" fill="#9FE870" stroke="#1A120B" stroke-width="3"/>
+        <circle cx="38" cy="22" r="4.5" fill="#1A120B"/>
+        <circle cx="60" cy="18" r="4.5" fill="#1A120B"/>
+        <circle cx="82" cy="22" r="4.5" fill="#1A120B"/>
+      </svg>
+      <div class="torta-info">
+        <h3>Selva negra de barrio</h3>
+        <p>Bizcochuelo de cacao, cerezas y crema chantilly batida al momento.</p>
+        <div class="torta-precio">$ 24.500</div>
+      </div>
+    </div>
+    <div class="divider-line"></div>
+    <div class="mini-row"><span>Torta personalizada</span><span>a medida</span></div>
+    <div class="mini-row"><span>Alfajor de maicena x2</span><span>$ 2.900</span></div>
+    <div class="mini-row"><span>Box de mini dulces</span><span>a pedido</span></div>
+  </div>
+</section>
+ 
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="tag">La vitrina de hoy</div>
+        <h2>Elegí, pedí,<br>comé rico.</h2>
+      </div>
+      <p>Se prepara por encargo y con anticipación. Si querés torta, box o mesa dulce, coordinamos cada detalle.</p>
+    </div>
+    <div class="menu-grid">
+ 
+      <div class="menu-item reveal">
+        <svg class="menu-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M8 30 C8 20, 16 12, 26 12 C36 12, 44 20, 44 30" stroke="#1A120B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3>Tortas & mini tortas</h3>
+        <p>Personalizadas, clásicas o en formato mini, con rellenos y decoración a elección.</p>
+        <div class="menu-price">presupuesto a medida</div>
+      </div>
+ 
+      <div class="menu-item reveal">
+        <svg class="menu-icon" viewBox="0 0 52 52" fill="none">
+          <rect x="10" y="18" width="32" height="22" rx="4" fill="#1A120B"/>
+        </svg>
+        <h3>Tortas clásicas</h3>
+        <p>Selva negra, milhojas, red velvet y la clásica de chocolate con dulce de leche.</p>
+        <div class="menu-price">desde $ 22.000</div>
+      </div>
+ 
+      <div class="menu-item reveal">
+        <svg class="menu-icon" viewBox="0 0 52 52" fill="none">
+          <circle cx="18" cy="26" r="9" fill="#1A120B"/>
+          <circle cx="34" cy="26" r="9" fill="none" stroke="#1A120B" stroke-width="3"/>
+        </svg>
+        <h3>Alfajores y mini dulces</h3>
+        <p>Alfajores, shots, mini tartas, cake pops y bocados dulces para armar tu mesa.</p>
+        <div class="menu-price">por cantidad</div>
+      </div>
+ 
+      <div class="menu-item reveal">
+        <svg class="menu-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M12 14 L40 14 L34 38 L18 38 Z" fill="none" stroke="#1A120B" stroke-width="3"/>
+        </svg>
+        <h3>Tartas dulces</h3>
+        <p>De frutilla, manzana, ricota, coco y dulce de leche, preparadas por encargo.</p>
+        <div class="menu-price">desde $ 12.000</div>
+      </div>
+ 
+      <div class="menu-item reveal">
+        <svg class="menu-icon" viewBox="0 0 52 52" fill="none">
+          <rect x="16" y="10" width="20" height="30" rx="10" fill="#1A120B"/>
+        </svg>
+        <h3>Boxes dulces</h3>
+        <p>Cajas con porciones, mini tortas y dulces surtidos para regalar o compartir.</p>
+        <div class="menu-price">desde $ 15.000</div>
+      </div>
+ 
+      <div class="menu-item reveal">
+        <svg class="menu-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M10 34 Q26 10 42 34" stroke="#1A120B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="34" r="4" fill="#1A120B"/>
+        </svg>
+        <h3>Mesa dulce para eventos</h3>
+        <p>Cumpleaños, bautismos y casamientos. Armamos la mesa completa a medida.</p>
+        <div class="menu-price">presupuesto a medida</div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<section id="historia">
+  <div class="wrap historia">
+    <div class="historia-visual reveal">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="18" y="40" width="64" height="40" rx="8" fill="#1A120B"/>
+        <rect x="18" y="40" width="64" height="10" rx="8" fill="#FFF6E7"/>
+        <path d="M28 40 L28 26 Q28 18 36 18 L64 18 Q72 18 72 26 L72 40" stroke="#FFF6E7" stroke-width="4" fill="none"/>
+        <circle cx="50" cy="60" r="10" fill="#FFC93C" stroke="#1A120B" stroke-width="3"/>
+      </svg>
+      <div class="stamp">EST. 2016</div>
+    </div>
+    <div class="historia-text reveal">
+      <div class="tag">Nuestra historia</div>
+      <h2>Empezó en la cocina de casa</h2>
+      <p>sugarcake nació entre encargos para vecinos y cumpleaños de amigos, hasta que el horno de casa se quedó chico. Hoy seguimos en Hurlingham, con las mismas recetas de siempre.</p>
+      <p>Trabajamos con recetas artesanales, buenos ingredientes y producción planificada para que cada pedido llegue fresco y listo para compartir.</p>
+      <div class="stats">
+        <div class="stat"><h4>8</h4><span>años en el barrio</span></div>
+        <div class="stat"><h4>+40</h4><span>tortas/semana</span></div>
+        <div class="stat"><h4>100%</h4><span>hecho por encargo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="encargo">
+  <div class="wrap encargo reveal">
+    <div>
+      <div class="tag" style="background:var(--tinta);">Por encargo</div>
+      <h2>Tu torta,<br>a tu manera</h2>
+      <p>Contanos la ocasión, cuántas personas son y qué les gusta. Nosotros nos encargamos del diseño, el sabor y la entrega en Hurlingham y alrededores.</p>
+      <ul class="encargo-list">
+        <li>Cumpleaños, egresos y baby showers</li>
+        <li>Casamientos y mesas dulces completas</li>
+        <li>Tortas sin TACC y opciones veganas</li>
+        <li>Entrega en Hurlingham, Villa Tesei y William Morris</li>
+      </ul>
+      <a href="#pedido" class="btn btn-alt">Contanos tu idea</a>
+    </div>
+    <div class="encargo-panel">
+      <div class="row"><span>Torta chica (6-8 porc.)</span><span>$ 22.000</span></div>
+      <div class="row"><span>Torta mediana (12-15)</span><span>$ 34.000</span></div>
+      <div class="row"><span>Torta grande (25-30)</span><span>$ 52.000</span></div>
+      <div class="row"><span>Mesa dulce (x persona)</span><span>desde $ 3.200</span></div>
+    </div>
+  </div>
+</section>
+ 
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="tag">Reseñas</div>
+        <h2>Lo que dicen<br>en el barrio</h2>
+      </div>
+      <p>Nada nos gusta más que acompañar festejos con tortas y mesas dulces hechas a medida.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">?????</div>
+        <p>La torta de casamiento salió mejor de lo que imaginamos, y encima probamos cinco sabores antes de elegir.</p>
+        <div class="testi-name">Rocío M.</div>
+        <div class="testi-role">Hurlingham Norte</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">?????</div>
+        <p>Pedimos una torta personalizada para el cumple y quedó hermosa, rica y exactamente como la queríamos.</p>
+        <div class="testi-name">Diego F.</div>
+        <div class="testi-role">Cliente desde 2019</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">?????</div>
+        <p>Encargamos la mesa dulce del cumple de 15 de mi hija y sobró justo lo necesario para las fotos.</p>
+        <div class="testi-name">Karina S.</div>
+        <div class="testi-role">Villa Tesei</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="ubicacion reveal">
+      <div class="ub-info">
+        <div class="tag">Cómo llegar</div>
+        <h2>Coordiná tu pedido</h2>
+        <div class="ub-row">
+          <div class="ub-icon">??</div>
+          <div><h4>Ubicación</h4><p>Trabajamos en Hurlingham, Buenos Aires, con entregas y retiros coordinados. No contamos con local a la calle.</p></div>
+        </div>
+        <div class="ub-row">
+          <div class="ub-icon">??</div>
+          <div><h4>Pedidos</h4><p>Tomamos encargos con anticipación para tortas, pastelería artesanal y mesas dulces.</p></div>
+        </div>
+        <div class="ub-row">
+          <div class="ub-icon">??</div>
+          <div><h4>Consultas</h4><p>Escribinos por WhatsApp al 11-2345-6789 y coordinamos tu pedido en Hurlingham y alrededores.</p></div>
+        </div>
+        <a href="#pedido" class="btn btn-alt2">Consultar pedido</a>
+      </div>
+      <div class="ub-map">
+        <iframe
+          title="Mapa de Hurlingham"
+          src="https://www.google.com/maps?q=Hurlingham,+Buenos+Aires,+Argentina&output=embed"
+          style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<footer id="pedido">
+  <div class="footer-wrap">
+    <div>
+      <div class="footer-logo">sugarcake.</div>
+      <p>Pastelería artesanal en Hurlingham. Tortas por encargo, boxes dulces y mesas dulces para cada ocasión.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explorá</h5>
+      <a href="#menu">Vitrina</a>
+      <a href="#historia">Nuestra historia</a>
+      <a href="#encargo">Tortas por encargo</a>
+      <a href="#ubicacion">Cómo llegar</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="#">WhatsApp: 11-2345-6789</a>
+      <a href="#">hola@sugarcake.com.ar</a>
+      <a href="#">Instagram @sugarcake.hurlingham</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 sugarcake - Hurlingham, Buenos Aires</span>
+    <span>Hecho por encargo</span>
+  </div>
+</footer>
+ 
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+</script>
+ 
+</body>
+</html>
